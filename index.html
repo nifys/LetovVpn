@@ -4,25 +4,30 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LetovVpn — скачать для Windows и Android</title>
-<meta name="description" content="LetovVpn: VPN для Windows и Android. Y2K и панк-самиздат. Создатель Nify, идея Егор О.">
+<meta name="description" content="LetovVpn: VPN для Windows и Android. Y2K и панк-самиздат. Патч 1.15. Создатель Nify, идея Егор">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;700&family=Rubik+Glitch&family=Rubik+Mono+One&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#0a0a0a;--paper:#e9e4d8;--red:#ff1f3d;--acid:#c6ff00;--cyan:#00e5ff;--pink:#ff3df2}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
+html.acid{filter:invert(1) hue-rotate(180deg)}
 body{background:var(--bg);color:var(--paper);font:18px/1.5 "Pixelify Sans",monospace;overflow-x:hidden}
 canvas{position:fixed;inset:0;width:100%;height:100%;z-index:-1}
 body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;
   background:repeating-linear-gradient(0deg,rgba(0,0,0,.18) 0 1px,transparent 1px 3px)}
 #bar{position:fixed;top:0;left:0;height:4px;width:100%;transform-origin:0 50%;transform:scaleX(0);
   background:linear-gradient(90deg,var(--red),var(--pink),var(--cyan),var(--acid));z-index:60}
+
+.alert{display:block;background:var(--acid);color:#000;text-align:center;padding:8px 12px;text-decoration:none;font:14px "Rubik Mono One",sans-serif}
+.alert i{font-style:normal;display:inline-block;animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
 nav{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:20px 16px;max-width:1060px;margin:auto}
 nav b{font-family:"Rubik Mono One",sans-serif;color:var(--acid)}
 nav a{color:var(--paper);text-decoration:none;margin-left:14px}
 nav a:hover{color:var(--cyan)}
 section,footer{max-width:1060px;margin:auto;padding:64px 16px}
-.hero{min-height:82vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:26px}
+.hero{min-height:78vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:26px}
 h1{font:clamp(44px,12vw,138px)/1 "Rubik Glitch",sans-serif;position:relative;white-space:nowrap}
 h1::before,h1::after{content:attr(data-t);position:absolute;inset:0;mix-blend-mode:screen;will-change:transform}
 h1::before{color:var(--red);animation:g1 2.6s ease-in-out infinite}
@@ -30,6 +35,7 @@ h1::after{color:var(--cyan);animation:g2 3.1s ease-in-out infinite}
 @keyframes g1{0%,100%{transform:translate3d(-3px,0,0)}50%{transform:translate3d(-8px,3px,0)}}
 @keyframes g2{0%,100%{transform:translate3d(3px,0,0)}50%{transform:translate3d(8px,-3px,0)}}
 .tag{background:var(--paper);color:#000;padding:6px 16px;transform:rotate(-2deg);font-weight:700;box-shadow:6px 6px 0 var(--red)}
+.ver{display:inline-block;background:var(--pink);color:#000;padding:2px 12px;font:14px "Rubik Mono One",sans-serif;transform:rotate(2deg)}
 .btns{display:flex;flex-wrap:wrap;gap:20px;justify-content:center}
 .btn{display:inline-block;padding:18px 26px;font:15px "Rubik Mono One",sans-serif;text-decoration:none;color:#000;
   border:3px solid #000;border-radius:40px;background:linear-gradient(180deg,#fff,var(--c) 45%,var(--c));
@@ -37,6 +43,7 @@ h1::after{color:var(--cyan);animation:g2 3.1s ease-in-out infinite}
 .btn:hover,.btn:focus-visible{transform:translate3d(0,-6px,0) scale(1.05) rotate(-1deg)}
 .btn:active{transform:scale(.96)}
 .win{--c:var(--cyan)}.apk{--c:var(--acid)}
+.hint{font-size:14px;opacity:.75}
 .marquee{overflow:hidden;background:var(--red);color:#000;transform:rotate(-2deg) scale(1.03);font:18px "Rubik Mono One",sans-serif;padding:10px 0}
 .marquee div{display:flex;width:max-content;animation:run 22s linear infinite;will-change:transform}
 .marquee span{white-space:nowrap;padding-right:32px}
@@ -48,14 +55,35 @@ h2{font:clamp(28px,6vw,52px)/1.15 "Rubik Mono One",sans-serif;margin-bottom:32px
 .window header{background:linear-gradient(90deg,#1b00a8,var(--pink));padding:4px 10px;display:flex;justify-content:space-between;color:#fff}
 .window p{padding:18px}
 .window h3{padding:18px 18px 0;color:var(--acid)}
+.window ul{padding:18px 18px 18px 38px}
+.window li{margin-bottom:6px}
 .paper{background:var(--paper);color:#111;padding:32px 24px;transform:rotate(.8deg);box-shadow:-10px 10px 0 var(--red)}
 .paper p+p{margin-top:14px}
 .credits{display:flex;flex-wrap:wrap;gap:16px;margin-top:24px}
 .credits span{background:#111;color:var(--paper);padding:8px 14px;transform:rotate(-1.5deg)}
-footer{text-align:center;font-size:15px;opacity:.7}
+.term{background:#000;border:2px solid var(--acid);color:var(--acid);padding:20px;font-family:"Pixelify Sans",monospace;min-height:150px;white-space:pre-wrap}
+.term::after{content:"█";animation:blink 1s steps(2) infinite}
+.stat{display:flex;flex-wrap:wrap;gap:16px;align-items:center;margin-top:26px}
+.odo{background:#000;border:3px inset #888;color:var(--red);font:22px "Rubik Mono One",sans-serif;padding:4px 12px;letter-spacing:6px}
+footer{text-align:center;font-size:15px;opacity:.75}
+footer small{display:block;margin-top:8px;opacity:.7}
 .reveal{opacity:0;transform:translate3d(0,50px,0);transition:opacity .7s ease,transform .8s cubic-bezier(.16,1,.3,1)}
 .reveal.on{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+
+/* окно загрузки */
+#dlg{position:fixed;inset:0;display:none;place-items:center;background:rgba(0,0,0,.6);z-index:80;padding:16px}
+#dlg.show{display:grid}
+#dlg .window{width:min(420px,100%);animation:pop .35s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pop{from{transform:scale(.6);opacity:0}}
+.pb{margin:0 18px 18px;height:22px;border:2px inset #999;background:#000;overflow:hidden}
+.pb i{display:block;height:100%;width:100%;transform-origin:0 50%;transform:scaleX(0);
+  background:repeating-linear-gradient(90deg,var(--acid) 0 12px,transparent 12px 16px)}
+#dlg.show .pb i{animation:fill 1.3s cubic-bezier(.3,.6,.3,1) forwards}
+@keyframes fill{to{transform:scaleX(1)}}
+
+.dot{position:fixed;top:0;left:0;width:10px;height:10px;pointer-events:none;z-index:70;will-change:transform}
+@media (pointer:coarse){.dot{display:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}#dlg.show .pb i{transform:scaleX(1)}}
 </style>
 <noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
 </head>
@@ -63,33 +91,53 @@ footer{text-align:center;font-size:15px;opacity:.7}
 <canvas id="stars" aria-hidden="true"></canvas>
 <div id="bar"></div>
 
+<a class="alert" href="#patch"><i>★</i> ОБНОВЛЕНИЕ! ПАТЧ 1.15 ВЫШЕЛ <i>★</i></a>
+
 <nav>
   <b>LetovVpn</b>
-  <div><a href="#plus">Преимущества</a><a href="#about">О проекте</a><a href="#get">Скачать</a></div>
+  <div><a href="#patch">Патч 1.15</a><a href="#plus">Преимущества</a><a href="#about">О проекте</a><a href="#get">Скачать</a></div>
 </nav>
 
 <main>
 <section class="hero">
   <div class="tag">★ сделай сам ★ 2000-е не кончились ★</div>
   <h1 data-t="LetovVpn">LetovVpn</h1>
-  <p>VPN с характером панк-самиздата. Для Windows и Android.</p>
+  <p>VPN с характером панк-самиздата. Для Windows и Android. <span class="ver">v1.15</span></p>
   <div class="btns" id="get">
-    <a class="btn win" href="https://disk.yandex.ru/d/RVoFIo7tTAfbkw" target="_blank" rel="noopener">Windows .EXE</a>
-    <a class="btn apk" href="https://disk.yandex.ru/d/UtSdt60kpuIS1Q" target="_blank" rel="noopener">Android .APK</a>
+    <a class="btn win dl" data-file="LetovVpn.exe" href="LetovVpn.exe" download>Windows .EXE</a>
+    <a class="btn apk dl" data-file="LetovVpn.apk" href="LetovVpn.apk" download>Android .APK</a>
   </div>
-  <small>Файлы лежат на Яндекс Диске</small>
+  <small class="hint">Нажал — и загрузка началась. Для APK разрешите установку из неизвестных источников.</small>
 </section>
 
 <div class="marquee" aria-hidden="true"><div>
-  <span>LetovVpn ✖ Windows ✖ Android ✖ DIY ✖ Y2K ✖ LetovVpn ✖ Windows ✖ Android ✖ DIY ✖ Y2K ✖</span>
-  <span>LetovVpn ✖ Windows ✖ Android ✖ DIY ✖ Y2K ✖ LetovVpn ✖ Windows ✖ Android ✖ DIY ✖ Y2K ✖</span>
+  <span>LetovVpn ✖ ПАТЧ 1.15 ✖ Windows ✖ Android ✖ DIY ✖ Y2K ✖ LetovVpn ✖ ПАТЧ 1.15 ✖ Windows ✖ Android ✖ DIY ✖ Y2K ✖</span>
+  <span>LetovVpn ✖ ПАТЧ 1.15 ✖ Windows ✖ Android ✖ DIY ✖ Y2K ✖ LetovVpn ✖ ПАТЧ 1.15 ✖ Windows ✖ Android ✖ DIY ✖ Y2K ✖</span>
 </div></div>
+
+<section id="patch">
+  <h2 class="reveal">Обновление! Патч 1.15</h2>
+  <div class="grid">
+    <article class="window reveal">
+      <header><span>patch_1.15.txt</span><span>_ □ ×</span></header>
+      <ul>
+        <li>Прямая загрузка EXE и APK без Яндекс Диска</li>
+        <li>Новый вид сайта: окна, терминал, пасхалки</li>
+        <li>Исправления и улучшения приложения</li>
+      </ul>
+    </article>
+    <article class="window reveal">
+      <header><span>terminal.exe</span><span>_ □ ×</span></header>
+      <div class="term" id="term" aria-live="off"></div>
+    </article>
+  </div>
+</section>
 
 <section id="plus">
   <h2 class="reveal">Преимущества</h2>
   <div class="grid">
     <article class="window reveal"><header><span>два.exe</span><span>_ □ ×</span></header><h3>Две платформы</h3><p>Компьютер на Windows и телефон на Android.</p></article>
-    <article class="window reveal"><header><span>прямо.exe</span><span>_ □ ×</span></header><h3>Прямая загрузка</h3><p>Одна кнопка ведёт сразу к файлу на Яндекс Диске.</p></article>
+    <article class="window reveal"><header><span>прямо.exe</span><span>_ □ ×</span></header><h3>Прямая загрузка</h3><p>Одна кнопка сразу скачивает файл, без лишних страниц.</p></article>
     <article class="window reveal"><header><span>diy.exe</span><span>_ □ ×</span></header><h3>Независимый проект</h3><p>Сделан своими руками, со своей идеей и своим лицом.</p></article>
     <article class="window reveal"><header><span>стиль.exe</span><span>_ □ ×</span></header><h3>Характер</h3><p>Эстетика y2k и ксерокопированных панк-листовок.</p></article>
   </div>
@@ -101,15 +149,28 @@ footer{text-align:center;font-size:15px;opacity:.7}
     <p>LetovVpn — независимый проект, вдохновлённый духом советского и российского панка: Егором Летовым и «Автоматическими Удовлетворителями».</p>
     <p>От панка здесь принцип «сделай сам», от нулевых — пиксели, хром и кислотные цвета.</p>
     <div class="credits"><span>Создатель: Nify</span><span>Идея: Егор</span></div>
+    <div class="stat"><span>Ты заходил сюда раз:</span><span class="odo" id="odo">000</span></div>
   </div>
+  <p class="hint" style="margin-top:22px">Пасхалка: ↑ ↑ ↓ ↓ ← → ← → B A</p>
 </section>
 </main>
 
-<footer>© 2026 LetovVpn. Фанатское посвящение: проект не связан с правообладателями Егора Летова и «Автоматических Удовлетворителей».</footer>
+<footer>© 2026 LetovVpn. Фанатское посвящение: проект не связан с правообладателями Егора Летова и «Автоматических Удовлетворителей».<small>Сделано на коленке. Так и задумано.</small></footer>
+
+<div id="dlg" role="dialog" aria-modal="true" aria-label="Загрузка">
+  <div class="window">
+    <header><span>Загрузка…</span><span>_ □ ×</span></header>
+    <p id="dlgtxt">Готовим файл…</p>
+    <div class="pb"><i></i></div>
+  </div>
+</div>
 
 <script>
-const c=document.getElementById('stars'),x=c.getContext('2d'),bar=document.getElementById('bar');
+const REPO='LetovVpn';
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* фон: падающие пиксели, скорость не зависит от частоты экрана */
+const c=document.getElementById('stars'),x=c.getContext('2d'),bar=document.getElementById('bar');
 const colors=['#ff1f3d','#c6ff00','#00e5ff','#ff3df2','#e9e4d8'];
 let w,h,stars,last=performance.now();
 function resize(){
@@ -125,11 +186,6 @@ function draw(dt){
     x.fillStyle=s.c;x.fillRect(s.x,s.y,s.s,s.s);
   }
 }
-// скорость зависит от времени, поэтому одинакова на 60, 120 и 144 Гц
-function frame(now){
-  const dt=Math.min((now-last)/1000,.05);last=now;
-  draw(dt);requestAnimationFrame(frame);
-}
 function progress(){
   const max=document.documentElement.scrollHeight-innerHeight;
   bar.style.transform=`scaleX(${max>0?scrollY/max:0})`;
@@ -137,9 +193,77 @@ function progress(){
 addEventListener('resize',resize);
 addEventListener('scroll',progress,{passive:true});
 resize();progress();
+
+/* след за курсором */
+const dots=[];let mx=innerWidth/2,my=innerHeight/2;
+if(!still&&matchMedia('(pointer:fine)').matches){
+  for(let i=0;i<14;i++){
+    const d=document.createElement('div');d.className='dot';
+    d.style.background=colors[i%5];d.style.opacity=1-i/16;d.style.width=d.style.height=(10-i*.5)+'px';
+    document.body.appendChild(d);dots.push({el:d,x:mx,y:my});
+  }
+  addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY},{passive:true});
+}
+
+/* общий цикл анимации */
+let lt=performance.now();
+function frame(now){
+  const dt=Math.min((now-lt)/1000,.05);lt=now;
+  draw(dt);
+  const k=1-Math.pow(.0005,dt);          // сглаживание не зависит от fps
+  let px=mx,py=my;
+  for(const d of dots){
+    d.x+=(px-d.x)*k;d.y+=(py-d.y)*k;
+    d.el.style.transform=`translate3d(${d.x-5}px,${d.y-5}px,0)`;
+    px=d.x;py=d.y;
+  }
+  requestAnimationFrame(frame);
+}
 if(!still)requestAnimationFrame(frame);
+
+/* появление блоков при прокрутке */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+/* печатающийся терминал */
+const lines=['> letovvpn --patch 1.15','> проверка файлов... ок','> прямая загрузка... включена','> стиль y2k... загружен','> готово. скачивай.'];
+const term=document.getElementById('term');
+if(still){term.textContent=lines.join('\n')}else{
+  let li=0,ci=0;
+  (function type(){
+    if(li>=lines.length){setTimeout(()=>{term.textContent='';li=0;ci=0;type()},4000);return}
+    const cur=lines[li];term.textContent=lines.slice(0,li).join('\n')+(li?'\n':'')+cur.slice(0,++ci);
+    if(ci>=cur.length){li++;ci=0;setTimeout(type,450)}else setTimeout(type,45);
+  })();
+}
+
+/* окно загрузки перед скачиванием */
+const dlg=document.getElementById('dlg'),dtxt=document.getElementById('dlgtxt');
+document.querySelectorAll('.dl').forEach(a=>a.addEventListener('click',e=>{
+  if(still||e.ctrlKey||e.metaKey||e.shiftKey||e.button)return;
+  e.preventDefault();
+  dtxt.textContent='Скачиваем '+a.dataset.file+'…';
+  dlg.classList.add('show');
+  setTimeout(()=>{dlg.classList.remove('show');location.href=a.href},1400);
+}));
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.classList.remove('show')});
+
+/* счётчик заходов (только в этом браузере) */
+const odo=document.getElementById('odo');
+try{
+  const n=(+localStorage.getItem('lv_visits')||0)+1;
+  localStorage.setItem('lv_visits',n);
+  odo.textContent=String(n).padStart(3,'0');
+}catch(_){odo.textContent='001'}
+
+/* пасхалка: код Konami */
+const code=['ArrowUp','ArrowUp','ArrowDown','ArrowDown','ArrowLeft','ArrowRight','ArrowLeft','ArrowRight','b','a'];
+let pos=0;
+addEventListener('keydown',e=>{
+  const k=e.key.length===1?e.key.toLowerCase():e.key;
+  pos=(k===code[pos])?pos+1:(k===code[0]?1:0);
+  if(pos===code.length){document.documentElement.classList.toggle('acid');pos=0}
+});
 </script>
 </body>
 </html>
